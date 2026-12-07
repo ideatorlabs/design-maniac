@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Sample Store dashboard</title>
+<!-- A deliberately sloppy page: every problem here is something the linter should catch. -->
+<style>
+body { font-family: Inter, sans-serif; margin: 0; background: #ffffff; color: #1a1a1a; }
+h1, h2, h3 { font-family: Inter, sans-serif; }
+.hero { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: #ffffff; padding: 64px 32px;
+  border-radius: 12px; }
+.eyebrow { text-transform: uppercase; letter-spacing: 0.15em; font-size: 12px; color: #e0e0ff; }
+.subtitle { color: #aaaaaa; background: #ffffff; }
+.card { background: #ffffff; padding: 24px; border-radius: 12px; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1); }
+.stat { background: #ffffff; padding: 16px; border-radius: 12px; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1); }
+.panel { border-radius: 12px; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1); }
+.feature { border-radius: 12px; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1); }
+.testimonial { border-radius: 12px; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1); }
+.pricing { border-radius: 12px; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1); }
+.input { border-radius: 12px; border: 1px solid #eeeeee; padding: 8px; }
+.btn { border-radius: 12px; height: 20px; padding: 0 12px; background: #7068f2; color: #ffffff; border: 0;
+  transition: transform 0.2s ease; }
+.btn:hover { transform: translateY(-2px); }
+button:focus, .input:focus { outline: none; }
+.toast { position: fixed; bottom: 24px; right: 24px; background: #333333; color: #ffffff; padding: 12px 16px;
+  border-radius: 12px; }
+.spinner { width: 24px; height: 24px; border: 3px solid #dddddd; border-top-color: #7068f2; border-radius: 50%;
+  animation: spin 1s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+</style>
+</head>
+<body>
+<section class="hero">
+  <p class="eyebrow">New · Fast · Powerful</p>
+  <h1>Supercharge Your Store 🚀🔥</h1>
+  <p>The all-in-one platform for modern teams.</p>
+  <button class="btn" onclick="alert('Saved successfully!')">Get Started Now →</button>
+</section>
+
+<p class="subtitle">Please log in to see your numbers.</p>
+
+<div class="card">
+  <img src="chart.png">
+  <h3>Weekly sales</h3>
+  <div class="spinner"></div>
+</div>
+
+<div class="stat">128 orders</div>
+
+<label>Email</label>
+<input class="input" type="email">
+<button class="btn" id="delete">Delete My Account</button>
+
+<div class="toast">Oops! Something went wrong</div>
+
+<script>
+document.getElementById("delete").addEventListener("click", function () {
+  if (confirm("Are you sure?")) {
+    alert("Account deleted successfully");
+  }
+});
+</script>
+</body>
+</html>

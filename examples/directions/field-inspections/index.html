@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fieldcheck directions</title>
+<style>
+
+:root { --g-canvas: #f6f6f4; --g-surface: #ffffff; --g-ink: #15161a; --g-muted: #5a5d66; --g-line: #dedfe3; }
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; background: var(--g-canvas); color: var(--g-ink); line-height: 1.5;
+  font-family: "Avenir Next", "Segoe UI", "Helvetica Neue", sans-serif; }
+:focus-visible { outline: 3px solid var(--g-ink); outline-offset: 3px; }
+.wrap { max-width: 1200px; margin: 0 auto; padding: 40px 20px 64px; }
+h1 { font-size: 40px; margin: 0 0 8px; line-height: 1.1; }
+.lede { color: var(--g-muted); max-width: 64ch; margin: 0 0 32px; }
+.cards { display: grid; gap: 20px; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  list-style: none; margin: 0; padding: 0; }
+.card { display: block; height: 100%; text-decoration: none; overflow: hidden;
+  background: var(--g-surface); color: var(--g-ink); border: 1px solid var(--g-line); border-radius: 16px;
+  transition: transform 160ms ease; }
+.card:hover { transform: translateY(-2px); }
+.card .body { padding: 16px 18px 20px; }
+.card h2 { font-size: 20px; margin: 0 0 6px; }
+.card p { margin: 0; color: var(--g-muted); }
+.preview { padding: 18px; display: flex; gap: 10px; align-items: center; }
+.sample { display: inline-flex; align-items: center; min-height: 36px; padding: 0 14px; border-radius: 8px;
+  font-weight: 600; font-size: 14px; }
+.dots { display: flex; gap: 6px; margin-left: auto; }
+.dots span { width: 18px; height: 18px; border-radius: 50%; border: 1px solid var(--g-line); }
+@media (prefers-reduced-motion: reduce) { .card { transition: none; } }
+.p-0 { background: #f7fbff; color: #11171c; }
+.p-0 .sample { background: #f2a900; color: #11171c; }
+.d-0-canvas { background: #f7fbff; }
+.d-0-primary { background: #f2a900; }
+.d-0-accent { background: #475008; }
+.d-0-ink { background: #11171c; }
+.p-1 { background: #f7fbff; color: #11171c; }
+.p-1 .sample { background: #f2a900; color: #11171c; }
+.d-1-canvas { background: #f7fbff; }
+.d-1-primary { background: #f2a900; }
+.d-1-accent { background: #255354; }
+.d-1-ink { background: #11171c; }
+.p-2 { background: #f7fbff; color: #11171c; }
+.p-2 .sample { background: #f2a900; color: #11171c; }
+.d-2-canvas { background: #f7fbff; }
+.d-2-primary { background: #f2a900; }
+.d-2-accent { background: #00526c; }
+.d-2-ink { background: #11171c; }
+</style>
+</head>
+<body>
+<main class="wrap">
+<h1>Fieldcheck directions</h1>
+<p class="lede">Inspection checklists for maintenance technicians working on site. Each direction comes from the design brief; read its rationale before choosing.</p>
+<ul class="cards">
+<li><a class="card" href="close-to-category.html"><div class="preview p-0"><span class="sample">Primary</span><span class="dots" aria-hidden="true"><span class="d-0-canvas"></span><span class="d-0-primary"></span><span class="d-0-accent"></span><span class="d-0-ink"></span></span></div><div class="body"><h2>Close to category</h2><p>Close to category: energy 2, density 4, warmth 2, craft 1; Fira Sans over Fira Sans; primary #f2a900; none depth; 16px text, 48px targets, 7:1 text contrast.</p></div></a></li><li><a class="card" href="differentiate.html"><div class="preview p-1"><span class="sample">Primary</span><span class="dots" aria-hidden="true"><span class="d-1-canvas"></span><span class="d-1-primary"></span><span class="d-1-accent"></span><span class="d-1-ink"></span></span></div><div class="body"><h2>Differentiate</h2><p>Differentiate: energy 1, density 5, warmth 2, craft 1; Fira Sans over Fira Sans; primary #f2a900; none depth; 16px text, 48px targets, 7:1 text contrast.</p></div></a></li><li><a class="card" href="stretch.html"><div class="preview p-2"><span class="sample">Primary</span><span class="dots" aria-hidden="true"><span class="d-2-canvas"></span><span class="d-2-primary"></span><span class="d-2-accent"></span><span class="d-2-ink"></span></span></div><div class="body"><h2>Stretch</h2><p>Stretch: energy 3, density 4, warmth 2, craft 3; Sora over Fira Sans; primary #f2a900; soft depth; 16px text, 48px targets, 7:1 text contrast.</p></div></a></li>
+</ul>
+</main>
+</body>
+</html>

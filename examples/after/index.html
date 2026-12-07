@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sample Store dashboard</title>
+<!-- The same page as examples/before, rebuilt on a generated direction: the "close to category" direction
+     for the fictional field-inspections brief (examples/briefs/field-inspections.toml). The :root block is
+     examples/directions/field-inspections/close-to-category.css, unchanged. -->
+<style>
+:root {
+  --dm-color-canvas: #f7fbff;
+  --dm-color-surface: #ffffff;
+  --dm-color-ink: #11171c;
+  --dm-color-muted: #4d555e;
+  --dm-color-line: #d9dfe5;
+  --dm-color-line-strong: #899098;
+  --dm-color-primary: #f2a900;
+  --dm-color-on-primary: #11171c;
+  --dm-color-accent: #475008;
+  --dm-color-on-accent: #ffffff;
+  --dm-color-good: #006256;
+  --dm-color-warn: #774e00;
+  --dm-color-bad: #a22b08;
+  --dm-color-info: #19569d;
+  --dm-color-focus: #11171c;
+  --dm-palette-primary-50: #fff3e2;
+  --dm-palette-primary-100: #ffd79b;
+  --dm-palette-primary-200: #f4bd62;
+  --dm-palette-primary-300: #dda64b;
+  --dm-palette-primary-400: #c69032;
+  --dm-palette-primary-500: #af7b10;
+  --dm-palette-primary-600: #966700;
+  --dm-palette-primary-700: #7c5500;
+  --dm-palette-primary-800: #644300;
+  --dm-palette-primary-900: #4c3200;
+  --dm-palette-primary-950: #352200;
+  --dm-font-display: "Fira Sans", "Segoe UI", "Helvetica Neue", sans-serif;
+  --dm-font-body: "Fira Sans", "Segoe UI", "Helvetica Neue", sans-serif;
+  --dm-font-mono: "JetBrains Mono", SFMono-Regular, Menlo, Consolas, monospace;
+  --dm-type-size-sm: 14px;
+  --dm-type-size-base: 16px;
+  --dm-type-size-lg: 18px;
+  --dm-type-size-xl: 21px;
+  --dm-type-size-2xl: 24px;
+  --dm-type-size-3xl: 28px;
+  --dm-type-line-height-body: 1.45;
+  --dm-type-line-height-heading: 1.2;
+  --dm-type-weight-body: 400;
+  --dm-type-weight-display: 700;
+  --dm-typography-body-font-family: var(--dm-font-body);
+  --dm-typography-body-font-size: var(--dm-type-size-base);
+  --dm-typography-body-font-weight: var(--dm-type-weight-body);
+  --dm-typography-body-letter-spacing: 0px;
+  --dm-typography-body-line-height: var(--dm-type-line-height-body);
+  --dm-typography-heading-font-family: var(--dm-font-display);
+  --dm-typography-heading-font-size: var(--dm-type-size-2xl);
+  --dm-typography-heading-font-weight: var(--dm-type-weight-display);
+  --dm-typography-heading-letter-spacing: 0px;
+  --dm-typography-heading-line-height: var(--dm-type-line-height-heading);
+  --dm-radius-sm: 2px;
+  --dm-radius-md: 4px;
+  --dm-radius-lg: 6px;
+  --dm-radius-pill: 999px;
+  --dm-border-width: 1px;
+  --dm-shadow-overlay: 0px 12px 32px -8px rgb(17 23 28 / 0.18);
+  --dm-space-1: 4px;
+  --dm-space-2: 8px;
+  --dm-space-3: 12px;
+  --dm-space-4: 16px;
+  --dm-space-5: 20px;
+  --dm-space-6: 24px;
+  --dm-space-7: 32px;
+  --dm-space-8: 48px;
+  --dm-size-target: 48px;
+  --dm-motion-ease: cubic-bezier(0.2, 0, 0, 1);
+  --dm-motion-fast: 110ms;
+  --dm-motion-base: 200ms;
+  --dm-motion-slow: 340ms;
+}
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; font-family: var(--dm-font-body); font-size: var(--dm-type-size-base);
+  line-height: var(--dm-type-line-height-body); background: var(--dm-color-canvas); color: var(--dm-color-ink); }
+:focus-visible { outline: 3px solid var(--dm-color-focus); outline-offset: 2px; }
+main { max-width: 960px; margin: 0 auto; padding: var(--dm-space-7) var(--dm-space-5) var(--dm-space-8); }
+h1, h2, h3 { font-family: var(--dm-font-display); font-weight: var(--dm-type-weight-display);
+  line-height: var(--dm-type-line-height-heading); margin: 0 0 var(--dm-space-2); }
+h1 { font-size: var(--dm-type-size-3xl); }
+h2 { font-size: var(--dm-type-size-2xl); }
+h3 { font-size: var(--dm-type-size-xl); }
+.hero { background: var(--dm-color-surface); color: var(--dm-color-ink); padding: var(--dm-space-7);
+  border: var(--dm-border-width) solid var(--dm-color-line); border-radius: var(--dm-radius-lg); }
+.label { font-size: var(--dm-type-size-sm); font-weight: 600; color: var(--dm-color-muted); margin: 0 0 4px; }
+.subtitle { color: var(--dm-color-muted); background: var(--dm-color-canvas); margin: var(--dm-space-4) 0; }
+.grid { display: grid; gap: var(--dm-space-4); grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  margin-top: var(--dm-space-4); }
+.card { background: var(--dm-color-surface); color: var(--dm-color-ink); padding: var(--dm-space-5);
+  border: var(--dm-border-width) solid var(--dm-color-line); border-radius: var(--dm-radius-lg); }
+.card img { display: block; max-width: 100%; border-radius: var(--dm-radius-sm); }
+.stat .value { font-size: var(--dm-type-size-3xl); font-variant-numeric: tabular-nums; }
+.field { display: grid; gap: 6px; max-width: 360px; margin-top: var(--dm-space-6); }
+.field input { font: inherit; min-height: var(--dm-size-target); padding: 0 var(--dm-space-3);
+  background: var(--dm-color-surface); color: var(--dm-color-ink);
+  border: var(--dm-border-width) solid var(--dm-color-line-strong); border-radius: var(--dm-radius-sm); }
+.btn { font: inherit; font-weight: 600; min-height: var(--dm-size-target); padding: 0 var(--dm-space-5);
+  border-radius: var(--dm-radius-md); border: var(--dm-border-width) solid transparent; cursor: pointer;
+  transition: transform var(--dm-motion-fast) var(--dm-motion-ease); }
+.btn-primary { background: var(--dm-color-primary); color: var(--dm-color-on-primary);
+  border-color: var(--dm-color-ink); }
+.btn-primary:active { transform: translateY(1px); }
+.btn-danger { background: var(--dm-color-surface); color: var(--dm-color-bad); border-color: var(--dm-color-bad); }
+.toast { position: fixed; top: var(--dm-space-4); left: 50%; transform: translateX(-50%);
+  background: var(--dm-color-ink); color: var(--dm-color-surface); padding: 10px 16px;
+  border-radius: var(--dm-radius-md); box-shadow: var(--dm-shadow-overlay); }
+.toast[hidden] { display: none; }
+progress { width: 100%; accent-color: var(--dm-color-ink); }
+.sheet { border: var(--dm-border-width) solid var(--dm-color-line); border-radius: var(--dm-radius-lg);
+  background: var(--dm-color-surface); color: var(--dm-color-ink); padding: var(--dm-space-5); max-width: 420px;
+  box-shadow: var(--dm-shadow-overlay); }
+.sheet::backdrop { background: rgb(17 23 28 / 0.4); }
+.row { display: flex; gap: var(--dm-space-3); flex-wrap: wrap; margin-top: var(--dm-space-4); }
+@media (prefers-reduced-motion: reduce) {
+  .btn { transition: none; }
+}
+</style>
+</head>
+<body>
+<main>
+<section class="hero">
+  <p class="label">New this week</p>
+  <h1>Your store at a glance</h1>
+  <p>Orders, stock and messages in one place, updated as they happen.</p>
+  <div class="row"><button class="btn btn-primary" id="save" type="button">Save layout</button></div>
+</section>
+
+<p class="subtitle">Sign in to see today's numbers.</p>
+
+<div class="grid">
+  <div class="card">
+    <img src="chart.png" alt="Bar chart of sales for the last seven days">
+    <h3>Weekly sales</h3>
+    <label for="sync">Syncing orders: 3 of 5 shops</label>
+    <progress id="sync" max="5" value="3">3 of 5</progress>
+  </div>
+  <div class="card stat">
+    <p class="label">Orders today</p>
+    <p class="value">128</p>
+    <p>12% more than last Tuesday</p>
+  </div>
+</div>
+
+<div class="field">
+  <label for="email">Email</label>
+  <input id="email" type="email" autocomplete="email">
+</div>
+<div class="row"><button class="btn btn-danger" id="delete" type="button">Delete account</button></div>
+
+<dialog class="sheet" id="confirm-delete" aria-labelledby="confirm-title">
+  <h2 id="confirm-title">Delete this account?</h2>
+  <p>Orders and customers are removed for good. This cannot be undone.</p>
+  <form method="dialog" class="row">
+    <button class="btn btn-danger" value="delete">Delete account</button>
+    <button class="btn btn-primary" value="keep">Keep it</button>
+  </form>
+</dialog>
+
+<div class="toast" id="toast" role="status" hidden>Layout saved</div>
+</main>
+
+<script>
+const toast = document.getElementById("toast");
+function show(message) {
+  toast.textContent = message;
+  toast.hidden = false;
+  setTimeout(() => { toast.hidden = true; }, 3000);
+}
+document.getElementById("save").addEventListener("click", () => show("Layout saved"));
+const sheet = document.getElementById("confirm-delete");
+document.getElementById("delete").addEventListener("click", () => sheet.showModal());
+sheet.addEventListener("close", () => {
+  if (sheet.returnValue === "delete") show("Account deleted");
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,66 @@
+# A fictional brief, written to show how a brief turns into design directions.
+# The product, competitors and research below are made up.
+
+[product]
+name = "Nestegg"
+one_liner = "A retirement savings dashboard that shows people where they stand, in plain words."
+category = "retirement and pension dashboards"
+platforms = ["web", "desktop"]
+stage = "idea"
+
+[market]
+regions = ["United Kingdom"]
+languages = ["en"]
+competitors = [
+  { name = "Pension portal G (fictional)", url = "https://example.com/portal-g", notes = "navy header, dense fund tables" },
+  { name = "Savings app H (fictional)", url = "https://example.com/savings-h", notes = "playful charts that feel like a game" },
+  { name = "Adviser site I (fictional)", url = "https://example.com/adviser-i", notes = "long PDFs, small grey text" },
+]
+conventions = [
+  "navy blue headers and white tables",
+  "dense tables of fund codes and percentages",
+]
+differentiate_on = ["warmer than the bank-blue portals", "roomier layouts with fewer numbers per screen"]
+
+[[users]]
+who = "people approaching or in retirement checking their savings"
+age_range = "60+"
+tech_comfort = "low"
+context = "desk at home"
+frequency = "weekly"
+session = "minutes"
+devices = ["desktop", "tablet"]
+accessibility = ["low vision (some users)", "cognitive load: unfamiliar finance terms"]
+goals = ["know if they will have enough", "understand one change before acting"]
+pains = ["jargon", "small grey text", "worry about pressing the wrong button"]
+
+[brand]
+colors = []
+must_keep = []
+personality = ["trustworthy", "reassuring", "calm"]
+
+[tone]
+humor = 1
+formality = 4
+respect = 1
+enthusiasm = 2
+
+[feel]
+energy = 2
+density = 2
+warmth = 4
+craft = 2
+
+[[trends]]
+name = "Plain-language finance summaries"
+fit = "users want one sentence on where they stand before any numbers"
+source = "https://example.com/fictional-plain-language-review"
+checked = "2026-11-10"
+
+[[evidence]]
+claim = "Most participants enlarged the browser text on rival portals within the first minute."
+source = "usability test, 7 participants aged 61-78, 2026-11 (fictional)"
+checked = "2026-11-12"
+
+[constraints]
+items = ["no auto-advancing carousels", "every number has a plain-words label"]

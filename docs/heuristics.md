@@ -1,0 +1,1 @@
+--8<-- "skills/design-maniac/references/heuristics.md"

@@ -1,0 +1,71 @@
+# A fictional brief, written to show how a brief turns into design directions.
+# The product, competitors and research below are made up.
+
+[product]
+name = "Tally"
+one_liner = "A habit tracker that students check in with between classes."
+category = "habit and streak trackers"
+platforms = ["ios", "android"]
+stage = "beta"
+
+[market]
+regions = ["global, English-speaking first"]
+languages = ["en"]
+competitors = [
+  { name = "Streak app A (fictional)", url = "https://example.com/streak-a", notes = "purple gradients, badges everywhere" },
+  { name = "Planner B (fictional)", url = "https://example.com/planner-b", notes = "dense calendar grid, tiny type" },
+  { name = "Coach C (fictional)", url = "https://example.com/coach-c", notes = "green success screens, motivational copy" },
+]
+conventions = [
+  "purple and green streak badges",
+  "dense charts with many numbers on one screen",
+]
+differentiate_on = ["warmer than the clinical streak apps", "type with more personality"]
+
+[[users]]
+who = "university students building study and sleep habits"
+age_range = "18-24"
+tech_comfort = "high"
+context = "on the move, between classes"
+frequency = "daily"
+session = "seconds"
+devices = ["phone"]
+accessibility = []
+goals = ["log a habit in one tap", "see the streak at a glance"]
+pains = ["apps that guilt them when they miss a day", "notifications that feel like nagging"]
+
+[brand]
+colors = []
+must_keep = []
+personality = ["playful", "optimistic", "friendly"]
+
+[tone]
+humor = 4
+formality = 1
+respect = 2
+enthusiasm = 4
+
+[feel]
+energy = 4
+density = 3
+warmth = 4
+craft = 3
+
+[[trends]]
+name = "Big rounded type and chunky controls on mobile"
+fit = "one-tap logging between classes; large type stays legible on the move"
+source = "https://example.com/fictional-trend-report"
+checked = "2026-11-20"
+
+[[evidence]]
+claim = "Students open the app for under ten seconds, usually to tick one habit."
+source = "interview, 6 students, 2026-11 (fictional)"
+checked = "2026-11-18"
+
+[[evidence]]
+claim = "Missing a day and seeing a broken streak made three of six students stop using a rival app."
+source = "interview, 6 students, 2026-11 (fictional)"
+checked = "2026-11-18"
+
+[constraints]
+items = ["works one-handed", "no sound by default"]

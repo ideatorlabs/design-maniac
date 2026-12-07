@@ -1,0 +1,83 @@
+# A fictional brief, written to show how a brief turns into design directions.
+# The product, competitors and research below are made up.
+
+[product]
+name = "Fieldcheck"
+one_liner = "Inspection checklists for maintenance technicians working on site."
+category = "field service and inspection software"
+platforms = ["ios", "android", "web"]
+stage = "live"
+
+[market]
+regions = ["Europe", "North America"]
+languages = ["en", "de", "es"]
+competitors = [
+  { name = "Inspect suite D (fictional)", url = "https://example.com/inspect-d", notes = "red alarm banners on every screen" },
+  { name = "Work order E (fictional)", url = "https://example.com/work-order-e", notes = "desktop tables squeezed onto tablets" },
+  { name = "Checklist F (fictional)", url = "https://example.com/checklist-f", notes = "small toggles, hard to hit with gloves" },
+]
+conventions = [
+  "red and amber alarm dashboards",
+  "tiny table text built for desktop",
+]
+differentiate_on = ["calmer than the alarm-red dashboards", "denser lists for long checklists"]
+
+[[users]]
+who = "maintenance technicians inspecting equipment on site"
+age_range = "22-60"
+tech_comfort = "mid"
+context = "outdoors and in plant rooms, wearing gloves"
+frequency = "many times a day"
+session = "minutes"
+devices = ["rugged tablet"]
+accessibility = ["colour blindness (some technicians)"]
+goals = ["finish a checklist without taking gloves off", "flag a fault with a photo"]
+pains = ["glare on the screen", "alerts that shout about everything", "targets too small for gloved hands"]
+
+[[users]]
+who = "maintenance supervisors reviewing inspections"
+age_range = "30-60"
+tech_comfort = "mid"
+context = "desk"
+frequency = "daily"
+session = "minutes"
+devices = ["laptop"]
+accessibility = []
+goals = ["see which sites need a visit today"]
+pains = ["having to open every report to find the failures"]
+
+[brand]
+colors = ["#F2A900"]
+must_keep = ["the amber brand colour"]
+personality = ["practical", "sturdy", "calm"]
+
+[tone]
+humor = 1
+formality = 3
+respect = 2
+enthusiasm = 1
+
+[feel]
+energy = 2
+density = 4
+warmth = 2
+craft = 1
+
+[[trends]]
+name = "High-contrast outdoor modes"
+fit = "technicians work in sunlight and glare"
+source = "https://example.com/fictional-outdoor-ui-study"
+checked = "2026-11-25"
+
+[[evidence]]
+claim = "Technicians miss small toggles with gloves on; most tap errors were on targets under 40px."
+source = "site visits, 4 sites, 2026-11 (fictional)"
+checked = "2026-11-21"
+
+[[evidence]]
+claim = "Supervisors scan for failures first; passes are noise."
+source = "interview, 5 supervisors, 2026-11 (fictional)"
+checked = "2026-11-21"
+
+[constraints]
+items = ["offline first", "works on 8-inch tablets", "colour can never be the only signal"]
